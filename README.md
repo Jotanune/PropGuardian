@@ -171,6 +171,33 @@ Multiple MT5 instances run simultaneously (one per challenge account), each with
 
 ---
 
+## Code Samples
+
+This repository includes **sanitized excerpts** from the production MQL5 codebase. No strategy parameters or exact entry/exit logic are exposed.
+
+### [`showcase/`](showcase/) — Core EA Modules
+
+| File | What it demonstrates |
+|------|---------------------|
+| [`risk_manager.mqh`](showcase/risk_manager.mqh) | 7 pre-trade risk gates, daily/total DD monitoring, ATR-based position sizing, circuit breaker |
+| [`position_manager.mqh`](showcase/position_manager.mqh) | Stealth mode (virtual SL/TP in RAM), break-even, partial TP, ATR trailing, Friday close |
+| [`safety_filters.mqh`](showcase/safety_filters.mqh) | 9 trade-blocking filters: spread, volatility, news, cooldown, rollover, Friday (FP Zero compliant) |
+
+### [`logs/`](logs/) — Production Evidence
+
+| File | What it shows |
+|------|--------------|
+| [`sample_production.log`](logs/sample_production.log) | Full trading day: SMC detection → ML ensemble → safety filters → order fill → break-even → partial TP → trailing stop → Friday close |
+
+### [`scripts/`](scripts/) — VPS Automation
+
+| File | Description |
+|------|-------------|
+| [`deploy_vps.sh`](scripts/deploy_vps.sh) | Full VPS setup: Xvfb + Wine + MT5 installation + systemd service creation |
+| [`health_check.sh`](scripts/health_check.sh) | Live health dashboard: MT5 process status, today's P/L, trade count, system resources |
+
+---
+
 ## Disclaimer
 
 This repository is a **showcase of the architecture and engineering** behind PropGuardian. Source code, strategy parameters, and proprietary configurations are not included.
